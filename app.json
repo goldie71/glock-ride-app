@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "G-Lock Ride",
+    "slug": "glock-ride-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.goldsmith.glockride",
+      "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "G-Lock Ride uses Bluetooth to connect to your vehicle's anti-theft immobiliser.",
+        "NSBluetoothPeripheralUsageDescription": "G-Lock Ride uses Bluetooth to connect to your vehicle's anti-theft immobiliser."
+      },
+      "permissions": [
+        "bluetooth-central"
+      ]
+    },
+    "android": {
+      "package": "com.goldsmith.glockride",
+      "permissions": [
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          }
+        }
+      ],
+      [
+        "@config-plugins/react-native-ble-plx",
+        {
+          "isBackgroundEnabled": false,
+          "supportsBackgroundextraction": false
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": ""
+      }
+    }
+  }
+}
